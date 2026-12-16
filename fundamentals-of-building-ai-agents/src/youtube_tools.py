@@ -98,8 +98,8 @@ def search_youtube(query: str) -> list[dict[str, str | Any]] | str:
         return [
             {
                 "title": yt.title,
-                "video_id": yt.video_transcript,
-                "url": f"https://youtu.be/{yt.video_transcript}"
+                "video_id": yt.video_id,
+                "url": f"https://youtu.be/{yt.video_id}"
             }
             for yt in s.results
         ]
@@ -171,11 +171,11 @@ def get_video_tools() -> Sequence[builtins.dict[str, Any] | type | Callable[...,
     for the agent to know which tool to call.
     """
     return [
-        YouTubeTools.GET_THUMBNAILS.function,
         YouTubeTools.EXTRACT_VIDEO_ID.function,
         YouTubeTools.FETCH_TRANSCRIPT.function,
         YouTubeTools.SEARCH_YOUTUBE.function,
         YouTubeTools.GET_FULL_METADATA.function,
+        YouTubeTools.GET_THUMBNAILS.function,
     ]
 
 def get_video_tool(tool_name: str) -> StructuredTool | None:
