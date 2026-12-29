@@ -1,7 +1,7 @@
 #%%
 import warnings
 
-from src.langchain_llm import get_llm, URANUS_BASE_URL, LOCAL_BASE_URL, LLMSTUDIO_BASE_URL
+from src.langchain_llm import get_llm, LLMSTUDIO_BASE_URL
 
 warnings.filterwarnings('ignore')
 
@@ -90,9 +90,6 @@ tools=[search_tool,recommend_clothing]
 
 tools_by_name={ tool.name:tool for tool in tools}
 
-from langchain_openai import ChatOpenAI
-from langchain_core.tools import tool
-
 #model = ChatOpenAI(model="gpt-6-luna")
 # LM Studio exposes an OpenAI-compatible API, so it needs the "openai" provider
 # (the "ollama" provider calls /api/chat, which LM Studio doesn't serve).
@@ -105,7 +102,7 @@ llm = get_llm(
 )
 
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
-from langchain_core.messages import BaseMessage, HumanMessage, AIMessage, ToolMessage,SystemMessage
+from langchain_core.messages import HumanMessage, ToolMessage
 
 chat_prompt = ChatPromptTemplate.from_messages([
     ("system", """
@@ -122,9 +119,8 @@ Always explain your thinking process to help users understand your approach.
 ])
 
 #%%
-from typing import (Annotated,Sequence,TypedDict)
-from langchain_core.messages import BaseMessage
-from langgraph.graph.message import add_messages
+from typing import (TypedDict)
+
 
 class AgentState(TypedDict):
     """The state of the agent."""
